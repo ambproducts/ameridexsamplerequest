@@ -1,14 +1,14 @@
 /* ==========================================================
    AMERIDEX SAMPLE REQUEST FORM
    Color catalog, size selection, validation, Formspree submit.
-   Formspree endpoint: https://formspree.io/f/xlgpprpv
+   Formspree endpoint: https://formspree.io/f/xjgajnrp
    ========================================================== */
 
 (function () {
   'use strict';
 
   /* ---- CONFIG ---- */
-  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xlgpprpv';
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjgajnrp';
   const THANKYOU_URL       = 'thankyou.html';
   const MAX_COLORS         = 4;
 

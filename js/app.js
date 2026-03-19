@@ -10,7 +10,6 @@
   /* ---- CONFIG ---- */
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjgajnrp';
   const THANKYOU_URL       = 'thankyou.html';
-  const MAX_COLORS         = 4;
 
   /* ---- COLOR CATALOG (matches ameridex.com standard colors) ---- */
   const COLORS = [
@@ -31,6 +30,8 @@
   const sizeGrid      = document.getElementById('size-grid');
   const swatchGrid    = document.getElementById('color-swatch-grid');
   const countNum      = document.getElementById('count-num');
+  const countText     = document.getElementById('count-text');
+  const selectAllBtn  = document.getElementById('btn-select-all');
   const summarySize   = document.getElementById('summary-size');
   const summaryColors = document.getElementById('summary-colors');
   const sizeError     = document.getElementById('size-error');
@@ -121,11 +122,19 @@
     if (idx >= 0) {
       selectedColors.splice(idx, 1);
     } else {
-      if (selectedColors.length >= MAX_COLORS) {
-        showToast('You can select up to ' + MAX_COLORS + ' colors.');
-        return;
-      }
       selectedColors.push(colorId);
+    }
+    refreshSwatchUI();
+    updateSummary();
+  }
+
+  /* ---- SELECT ALL / DESELECT ALL ---- */
+  function toggleSelectAll() {
+    clearError(colorError);
+    if (selectedColors.length === COLORS.length) {
+      selectedColors = [];
+    } else {
+      selectedColors = COLORS.map(function (c) { return c.id; });
     }
     refreshSwatchUI();
     updateSummary();
@@ -139,7 +148,14 @@
       item.setAttribute('aria-checked', isSelected ? 'true' : 'false');
     });
     countNum.textContent = selectedColors.length;
-    countNum.classList.toggle('at-limit', selectedColors.length >= MAX_COLORS);
+    countText.textContent = selectedColors.length === 1 ? 'color selected' : 'colors selected';
+
+    // Update Select All button label
+    if (selectAllBtn) {
+      var allSelected = selectedColors.length === COLORS.length;
+      selectAllBtn.textContent = allSelected ? 'Deselect All' : 'Select All';
+      selectAllBtn.classList.toggle('active', allSelected);
+    }
   }
 
   /* ---- SUMMARY ---- */
@@ -378,6 +394,7 @@
     updateSummary();
     form.addEventListener('submit', handleSubmit);
     newReqBtn.addEventListener('click', resetForm);
+    if (selectAllBtn) selectAllBtn.addEventListener('click', toggleSelectAll);
   });
 
 }());
